@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
 
   postgres:
@@ -35,6 +33,36 @@ services:
       - ollama_models:/root/.ollama
     networks:
       - crm_network
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: crm_api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - chromadb
+      - ollama
+    networks:
+      - crm_network
+    volumes:
+      - .:/app
+
+  interface:
+    build:
+      context: .
+      dockerfile: Dockerfile.interface
+    container_name: crm_interface
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    networks:
+      - crm_network
+    volumes:
+      - .:/app
 
 volumes:
   postgres_data:
