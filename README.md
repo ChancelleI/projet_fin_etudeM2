@@ -36,6 +36,8 @@ Avant de lancer le projet, assure-toi d'avoir installé :
 ---
 
 ## 🚀 Installation et Lancement
+> Les identifiants PostgreSQL du `docker-compose.yml` (admin / admin123) sont des valeurs de démonstration pour un usage local uniquement.
+> Pour la configuration, copiez `config/.env.example` vers `config/.env`.
 
 ### Étape 1 — Cloner le projet
 
